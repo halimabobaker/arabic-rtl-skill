@@ -2,17 +2,17 @@
 
 ![arabic-rtl-skill: before and after](assets/social-preview.png)
 
-A skill that teaches coding agents (Claude Code, Cursor, Codex, Copilot, …) to build Arabic and RTL interfaces correctly — the first time.
+A skill that teaches coding agents (Claude Code, Cursor, Codex, Copilot, …) to build Arabic and RTL interfaces with fewer mistakes. The difference is largest on smaller models: [see the results](#results).
 
 <div dir="rtl">
 
-مهارة تُمكّن أدوات البرمجة بالذكاء الاصطناعي من بناء واجهات عربية سليمة من المحاولة الأولى: اتجاه صحيح، وخطوط ملائمة، وأرقام وتواريخ وعملات بالصيغة الصحيحة، ونصوص عربية طبيعية، وبحث عربي فعّال.
+مهارة تُمكّن أدوات البرمجة بالذكاء الاصطناعي من بناء واجهات عربية بأخطاء أقل: اتجاه صحيح، وخطوط ملائمة، وأرقام وتواريخ وعملات بالصيغة الصحيحة، ونصوص عربية طبيعية، وبحث عربي فعّال.
 
 </div>
 
 ## The problem
 
-Ask any AI agent for an Arabic screen and you get:
+These mistakes are common in Arabic screens, and smaller models still make several of them:
 
 - `padding-left` / `EdgeInsets.only(left:)` everywhere, so the layout breaks in RTL
 - back arrows pointing the wrong way, media controls mirrored that shouldn't be
@@ -24,11 +24,28 @@ Ask any AI agent for an Arabic screen and you get:
 - search that can't find «احمد» when the data says «أحمد»
 - copy that reads like a literal machine translation
 
-This skill gives the agent the rules, the platform-specific APIs, and a review checklist so it gets these right without being told.
+This skill gives the agent the rules, the platform-specific APIs, and a review checklist so you don't have to spell them out each time.
+
+## Results
+
+The same three tasks were built with and without the skill, then scored against a checklist written before the first run: a Flutter cart, a web order page, and a customer search.
+
+| Model | Without the skill | With the skill |
+|---|---|---|
+| Claude Haiku (2 runs per task) | 17 / 48 | 45 / 48 |
+| Claude Opus (1 run per task) | 20 / 24 | 23 / 24 |
+
+On Haiku, the clearest gaps were:
+
+- **Search:** without the skill, «احمد» did not find «أحمد» in either run. With it, every search check passed in both runs.
+- **Phone input:** without the skill, 3 of 4 forms rejected `٠٩١٢٣٤٥٦٧٨`. With it, all 4 accepted it.
+- **Prices:** without the skill, 1 of 4 screens showed Libyan dinars with 3 decimals. With it, all 4 did.
+
+Page direction was right in every run, with or without the skill. This is a small test, and the skill's author wrote the tasks and did the scoring, so treat the numbers as an indication.
 
 ## Before / after
 
-**Flutter** — what agents usually write:
+**Flutter** — common mistakes:
 
 ```dart
 Padding(

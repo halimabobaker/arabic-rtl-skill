@@ -83,7 +83,31 @@ TextField(
 - Phone, email, URL, password, OTP, IBAN, and card fields: `textDirection: TextDirection.ltr`.
 - Mixed-direction strings in `Text`: wrap the LTR part with Unicode isolates — `'\u2066$phone\u2069'` (LRI…PDI), or `'\u2068$name\u2069'` (FSI…PDI) when the direction is unknown.
 - User-generated text of unknown language: detect with `intl`'s `Bidi.detectRtlDirectionality(text)` and set `textDirection` accordingly.
-- Set `height: 1.5`+ in the text theme for Arabic; never set `letterSpacing` on Arabic styles (Material's default `letterSpacing` values in `TextTheme` should be zeroed for the Arabic theme); avoid `FontStyle.italic`.
+- Avoid `FontStyle.italic`, and never set a non-zero `letterSpacing` on Arabic styles.
+- Material's default text styles have non-zero `letterSpacing`, so leaving it out is not enough. Zero it in the theme, and set the line height there too:
+
+```dart
+const arabicStyle = TextStyle(letterSpacing: 0, height: 1.5);
+const arabicTextTheme = TextTheme(
+  displayLarge: arabicStyle,
+  displayMedium: arabicStyle,
+  displaySmall: arabicStyle,
+  headlineLarge: arabicStyle,
+  headlineMedium: arabicStyle,
+  headlineSmall: arabicStyle,
+  titleLarge: arabicStyle,
+  titleMedium: arabicStyle,
+  titleSmall: arabicStyle,
+  bodyLarge: arabicStyle,
+  bodyMedium: arabicStyle,
+  bodySmall: arabicStyle,
+  labelLarge: arabicStyle,
+  labelMedium: arabicStyle,
+  labelSmall: arabicStyle,
+);
+
+ThemeData(fontFamily: 'IBMPlexSansArabic', textTheme: arabicTextTheme)
+```
 
 Normalize digits as the user types, so validators and `int.parse` work:
 

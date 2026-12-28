@@ -54,8 +54,9 @@ Apply on the server too — never trust that the client normalized.
 - Store money as integers in the minor unit (LYD 12.500 → 12500) or as decimal types; never floats.
 - Format with the currency formatter so symbol, position, and decimals come from locale data:
   ```js
-  new Intl.NumberFormat('ar-LY', { style: 'currency', currency: 'LYD' }).format(12.5) // 12,500 د.ل.
+  new Intl.NumberFormat('ar-u-nu-latn', { style: 'currency', currency: 'LYD' }).format(35) // 35.000 د.ل.
   ```
+- **Check the decimal separator with 3-decimal currencies.** `ar-LY` and `ar-TN` use a decimal comma, so 35 dinars becomes `35,000 د.ل.`, which can be read as thirty-five thousand. Use the separator the product's users expect, and use the same one on every screen. `ar-u-nu-latn` gives a decimal point.
 - Amount in words (تفقيط) for invoices/cheques must follow Arabic number grammar (gender agreement, dual, 3–10 plural, 11–99 singular accusative). Use a tested library; don't hand-roll it inline.
 
 ## Plurals with numbers
