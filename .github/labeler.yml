@@ -1,0 +1,47 @@
+documentation:
+  - changed-files:
+      - any-glob-to-any-file: [ 'README.md' ]
+
+skill-core:
+  - changed-files:
+      - any-glob-to-any-file: [ 'arabic-rtl/SKILL.md' ]
+
+flutter:
+  - changed-files:
+      - any-glob-to-any-file: [ 'arabic-rtl/references/flutter.md' ]
+
+web:
+  - changed-files:
+      - any-glob-to-any-file: [ 'arabic-rtl/references/web.md' ]
+
+native:
+  - changed-files:
+      - any-glob-to-any-file: [ 'arabic-rtl/references/native.md' ]
+
+numbers-dates:
+  - changed-files:
+      - any-glob-to-any-file: [ 'arabic-rtl/references/numbers-dates.md' ]
+
+search:
+  - changed-files:
+      - any-glob-to-any-file: [ 'arabic-rtl/references/search.md' ]
+
+copy:
+  - changed-files:
+      - any-glob-to-any-file: [ 'arabic-rtl/references/copy.md' ]
+
+languages:
+  - changed-files:
+      - any-glob-to-any-file: [ 'arabic-rtl/references/hebrew.md', 'arabic-rtl/references/persian-urdu.md' ]
+
+plugin:
+  - changed-files:
+      - any-glob-to-any-file: [ '.claude-plugin/**' ]
+
+image-assets:
+  - changed-files:
+      - any-glob-to-any-file: [ 'assets/**/*.+(png|jpg|jpeg)' ]
+
+ci-cd:
+  - changed-files:
+      - any-glob-to-any-file: [ '.github/**' ]
