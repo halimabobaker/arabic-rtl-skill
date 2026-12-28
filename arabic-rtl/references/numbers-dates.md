@@ -85,3 +85,29 @@ Arabic CLDR plural categories (`new Intl.PluralRules('ar').select(n)`):
 
 - Store in E.164 (`+218912345678`), display in local format, always LTR-isolated in Arabic text.
 - Accept input with Eastern digits, spaces, dashes, leading `00` or `+`, or a leading national `0`; normalize before validating.
+
+## Regional conventions
+
+### Libya
+
+| Item | Convention |
+|---|---|
+| Digits | Western (0–9) |
+| Separators | Decimal point, comma for thousands: `1,250.500`. Locale data for `ar-LY` gives the opposite (`1.250,500`), so format with `ar-u-nu-latn` |
+| Currency | Libyan dinar (LYD), `د.ل` after the number, 3 decimals. 1 dinar = 1000 dirhams (درهم) |
+| Months | يناير، فبراير، مارس، أبريل، مايو، يونيو، يوليو، أغسطس، سبتمبر، أكتوبر، نوفمبر، ديسمبر |
+| Week | Starts Saturday, weekend is Friday and Saturday |
+| Time | 12-hour with ص / م, `Africa/Tripoli` (UTC+2, no daylight saving) |
+| Mobile numbers | 10 digits, `091`–`096`, e.g. `0912345678` → `+218912345678` |
+
+- Exchange rates are quoted with 4 decimals (`6.5305 د.ل`), so do not round them to 3.
+- Documents from before 2011 may use other month names (أي النار، النوار، …، الكانون). Recognize them when reading old data, but do not show them in new UI.
+- Users type mobile numbers with or without the country code. Normalize to E.164 before storing:
+
+```js
+export function toLibyanMobile(input) {
+  const digits = toWesternDigits(input).replace(/[^\d]/g, '');
+  const match = digits.match(/^(?:(?:00)?218|0)?(9[1-6]\d{7})$/);
+  return match ? `+218${match[1]}` : null;
+}
+```
