@@ -36,7 +36,7 @@ Read the reference that matches the code you are touching before writing or revi
 - Web: HTML, CSS, Tailwind, React → [references/web.md](references/web.md)
 - React Native, Android (Views/Compose), iOS (UIKit/SwiftUI) → [references/native.md](references/native.md)
 - Writing or translating Arabic UI text, plurals, glossary → [references/copy.md](references/copy.md)
-- Numbers, digits, currency, dates, calendars → [references/numbers-dates.md](references/numbers-dates.md)
+- Numbers, digits, currency, dates, calendars, country conventions (Libya) → [references/numbers-dates.md](references/numbers-dates.md)
 - Arabic search and text normalization → [references/search.md](references/search.md)
 
 ## Review checklist
