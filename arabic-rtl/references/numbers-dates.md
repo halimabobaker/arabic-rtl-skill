@@ -22,7 +22,7 @@ ar-EG-u-nu-arab → ١٬٢٣٤٬٥٦٧٫٨٩١       ← force Arabic-Indic digi
 
 Force the digit system explicitly with the `-u-nu-latn` / `-u-nu-arab` extension instead of relying on defaults. Other libraries and platforms (Dart `intl`, Android, iOS) can resolve the same locale differently — check real output.
 
-Formatted Arabic output often contains invisible bidi marks (U+200F RLM, U+061C ALM). Do not compare formatted strings with `==` in tests or parse them back; compare numbers, or strip `[‎‏؜]` first.
+Formatted Arabic output often contains invisible bidi marks (U+200F RLM, U+061C ALM). Do not compare formatted strings with `==` in tests or parse them back; compare numbers, or strip `[\u200E\u200F\u061C]` first.
 
 ## Normalizing input
 
@@ -31,19 +31,19 @@ Every numeric input (phone, OTP, amount, national ID, quantity) must convert Eas
 ```js
 export function toWesternDigits(s) {
   return s
-    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
-    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06F0))
-    .replace(/٫/g, '.')   // Arabic decimal separator ٫
-    .replace(/٬/g, '');   // Arabic thousands separator ٬
+    .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06F0))
+    .replace(/\u066B/g, '.')   // Arabic decimal separator ٫
+    .replace(/\u066C/g, '');   // Arabic thousands separator ٬
 }
 ```
 
 ```dart
 String toWesternDigits(String s) => s
-    .replaceAllMapped(RegExp('[٠-٩]'), (m) => '${m[0]!.codeUnitAt(0) - 0x0660}')
-    .replaceAllMapped(RegExp('[۰-۹]'), (m) => '${m[0]!.codeUnitAt(0) - 0x06F0}')
-    .replaceAll('٫', '.')
-    .replaceAll('٬', '');
+    .replaceAllMapped(RegExp('[\u0660-\u0669]'), (m) => '${m[0]!.codeUnitAt(0) - 0x0660}')
+    .replaceAllMapped(RegExp('[\u06F0-\u06F9]'), (m) => '${m[0]!.codeUnitAt(0) - 0x06F0}')
+    .replaceAll('\u066B', '.')
+    .replaceAll('\u066C', '');
 ```
 
 Apply on the server too — never trust that the client normalized.
@@ -54,7 +54,7 @@ Apply on the server too — never trust that the client normalized.
 - Store money as integers in the minor unit (LYD 12.500 → 12500) or as decimal types; never floats.
 - Format with the currency formatter so symbol, position, and decimals come from locale data:
   ```js
-  new Intl.NumberFormat('ar-LY', { style: 'currency', currency: 'LYD' }).format(12.5) // ‏12,500 د.ل.‏
+  new Intl.NumberFormat('ar-LY', { style: 'currency', currency: 'LYD' }).format(12.5) // 12,500 د.ل.
   ```
 - Amount in words (تفقيط) for invoices/cheques must follow Arabic number grammar (gender agreement, dual, 3–10 plural, 11–99 singular accusative). Use a tested library; don't hand-roll it inline.
 

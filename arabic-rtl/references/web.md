@@ -44,17 +44,15 @@ Not logical, must be handled manually: `transform: translateX()`, `background-po
 ## Typography
 
 ```css
-:lang(ar) {
+html:lang(ar) {
   font-family: "IBM Plex Sans Arabic", "Noto Sans Arabic", system-ui, sans-serif;
   line-height: 1.7;
-  letter-spacing: 0;
-  font-style: normal;
-  text-transform: none;
 }
 ```
 
+- Set these on the root and let them inherit. A bare `:lang(ar)` matches every descendant, so it overrides icon fonts, `code` fonts, and heading line heights.
 - Load the Arabic subset of the font (Google Fonts serves it via `subset=arabic`).
-- Override `letter-spacing` and `text-transform: uppercase` coming from design-system defaults (buttons, labels, overlines).
+- Reset `letter-spacing`, `text-transform: uppercase`, and `font-style: italic` on the components that set them (buttons, labels, overlines), e.g. `.button:lang(ar) { letter-spacing: 0; text-transform: none; }`.
 - Arabic text often renders visually smaller at the same `font-size` — bump body size by ~1–2px if the design was tuned for Latin.
 
 ## Forms
@@ -79,7 +77,7 @@ Not logical, must be handled manually: `transform: translateX()`, `background-po
   Engines expose either `getTextInfo()` or the older `textInfo` getter, and some neither — hence both checks and the fallback.
 - Component libraries: enable their RTL mode (MUI: `theme.direction = 'rtl'` + `stylis-plugin-rtl`; Ant Design: `ConfigProvider direction="rtl"`; Radix: `DirectionProvider dir="rtl"`).
 - Charts: keep numeric labels readable; decide once whether the time axis runs right-to-left and apply it across all charts.
-- Mixed strings: `⁦…⁩` (LRI…PDI) around phone numbers/emails inside Arabic template strings, or render them in `<bdi>` / `<span dir="ltr">`.
+- Mixed strings: `\u2066…\u2069` (LRI…PDI) around phone numbers/emails inside Arabic template strings, or render them in `<bdi>` / `<span dir="ltr">`.
 
 ## Testing
 

@@ -20,40 +20,40 @@ Normalize **both** the stored/indexed text and the query with the same function.
 The optional step increases recall but merges some distinct words; enable it for names and fuzzy search, not for exact lookups.
 
 ```js
-const DIACRITICS = /[ؐ-ًؚ-ٰٟۖ-ۜ۟-۪ۨ-ۭ]/g;
+const DIACRITICS = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06DC\u06DF-\u06E8\u06EA-\u06ED]/g;
 
 export function normalizeArabic(text, { aggressive = false } = {}) {
   let s = text
     .normalize('NFC')
     .replace(DIACRITICS, '')
-    .replace(/ـ/g, '')
-    .replace(/[آأإٱ]/g, 'ا')
-    .replace(/ى/g, 'ي')
-    .replace(/ة/g, 'ه')
-    .replace(/ی/g, 'ي')
-    .replace(/ک/g, 'ك')
-    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
-    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06F0));
-  if (aggressive) s = s.replace(/ؤ/g, 'و').replace(/ئ/g, 'ي');
+    .replace(/\u0640/g, '')
+    .replace(/[\u0622\u0623\u0625\u0671]/g, '\u0627')
+    .replace(/\u0649/g, '\u064A')
+    .replace(/\u0629/g, '\u0647')
+    .replace(/\u06CC/g, '\u064A')
+    .replace(/\u06A9/g, '\u0643')
+    .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06F0));
+  if (aggressive) s = s.replace(/\u0624/g, '\u0648').replace(/\u0626/g, '\u064A');
   return s.toLowerCase().replace(/\s+/g, ' ').trim();
 }
 ```
 
 ```dart
-final _diacritics = RegExp('[ؐ-ًؚ-ٰٟۖ-ۜ۟-۪ۨ-ۭ]');
+final _diacritics = RegExp('[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06DC\u06DF-\u06E8\u06EA-\u06ED]');
 
 String normalizeArabic(String text, {bool aggressive = false}) {
   var s = text
       .replaceAll(_diacritics, '')
-      .replaceAll('ـ', '')
-      .replaceAll(RegExp('[آأإٱ]'), 'ا')
-      .replaceAll('ى', 'ي')
-      .replaceAll('ة', 'ه')
-      .replaceAll('ی', 'ي')
-      .replaceAll('ک', 'ك')
-      .replaceAllMapped(RegExp('[٠-٩]'), (m) => '${m[0]!.codeUnitAt(0) - 0x0660}')
-      .replaceAllMapped(RegExp('[۰-۹]'), (m) => '${m[0]!.codeUnitAt(0) - 0x06F0}');
-  if (aggressive) s = s.replaceAll('ؤ', 'و').replaceAll('ئ', 'ي');
+      .replaceAll('\u0640', '')
+      .replaceAll(RegExp('[\u0622\u0623\u0625\u0671]'), '\u0627')
+      .replaceAll('\u0649', '\u064A')
+      .replaceAll('\u0629', '\u0647')
+      .replaceAll('\u06CC', '\u064A')
+      .replaceAll('\u06A9', '\u0643')
+      .replaceAllMapped(RegExp('[\u0660-\u0669]'), (m) => '${m[0]!.codeUnitAt(0) - 0x0660}')
+      .replaceAllMapped(RegExp('[\u06F0-\u06F9]'), (m) => '${m[0]!.codeUnitAt(0) - 0x06F0}');
+  if (aggressive) s = s.replaceAll('\u0624', '\u0648').replaceAll('\u0626', '\u064A');
   return s.toLowerCase().replaceAll(RegExp(r'\s+'), ' ').trim();
 }
 ```

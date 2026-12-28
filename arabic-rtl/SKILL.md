@@ -13,7 +13,7 @@ RTL support is not "flip the screen". Most bugs come from physical directions (`
 2. **Set direction once, at the root**, from the locale: `<html lang="ar" dir="rtl">`, Flutter `MaterialApp` with Arabic localization delegates, `android:supportsRtl="true"`. Do not sprinkle manual direction overrides through the tree.
 3. **Mirror what expresses direction, keep what doesn't.**
    - Mirror: back/forward arrows, chevrons, send/reply icons, list bullets, progress bars, sliders, steppers, carousels/pagers, swipe gestures, slide-in animations, drawers/side sheets, text-with-icon order.
-   - Do not mirror: logos, media playback controls (play, fast-forward), clocks, checkmarks, numbers, phone numbers, code, maps, photos, icons depicting real objects (camera, search magnifier, headphones).
+   - Do not mirror: logos, media playback controls and their seek bar (play, fast-forward, audio/video progress), clocks, checkmarks, numbers, phone numbers, code, maps, photos, icons depicting real objects (camera, search magnifier, headphones).
 4. **Isolate LTR content inside Arabic text.** Phone numbers, emails, URLs, usernames, code, and Latin product names must be wrapped in a direction isolate, otherwise punctuation and digits jump around. Inputs for phone, email, URL, passwords, and OTP codes are always LTR. User-generated content uses automatic direction detection (`dir="auto"`).
 5. **Typography for Arabic script:**
    - Use a font with real Arabic glyphs (e.g. IBM Plex Sans Arabic, Noto Sans/Kufi Arabic, Cairo, Tajawal, Almarai, Readex Pro). Never rely on the system fallback.

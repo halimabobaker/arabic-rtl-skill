@@ -81,7 +81,7 @@ TextField(
 ```
 
 - Phone, email, URL, password, OTP, IBAN, and card fields: `textDirection: TextDirection.ltr`.
-- Mixed-direction strings in `Text`: wrap the LTR part with Unicode isolates — `'⁦$phone⁩'` (LRI…PDI), or `'⁨$name⁩'` (FSI…PDI) when the direction is unknown.
+- Mixed-direction strings in `Text`: wrap the LTR part with Unicode isolates — `'\u2066$phone\u2069'` (LRI…PDI), or `'\u2068$name\u2069'` (FSI…PDI) when the direction is unknown.
 - User-generated text of unknown language: detect with `intl`'s `Bidi.detectRtlDirectionality(text)` and set `textDirection` accordingly.
 - Set `height: 1.5`+ in the text theme for Arabic; never set `letterSpacing` on Arabic styles (Material's default `letterSpacing` values in `TextTheme` should be zeroed for the Arabic theme); avoid `FontStyle.italic`.
 
@@ -89,7 +89,7 @@ Normalize digits as the user types, so validators and `int.parse` work:
 
 ```dart
 class WesternDigitsFormatter extends TextInputFormatter {
-  static final _eastern = RegExp('[٠-٩۰-۹]');
+  static final _eastern = RegExp('[\u0660-\u0669\u06F0-\u06F9]');
 
   @override
   TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
@@ -103,6 +103,12 @@ class WesternDigitsFormatter extends TextInputFormatter {
 ```
 
 Each replacement is a single code unit for a single code unit, so the existing selection stays valid.
+
+Put it first in the list. `FilteringTextInputFormatter.digitsOnly` allows only `[0-9]`, so if it runs first it deletes ٠-٩ before they are converted:
+
+```dart
+inputFormatters: [WesternDigitsFormatter(), FilteringTextInputFormatter.digitsOnly]
+```
 
 ## Localized strings (ARB)
 
