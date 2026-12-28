@@ -1,0 +1,22 @@
+name: "Checks"
+
+on:
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  skill:
+    name: Skill files
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Check the skill files
+        run: python3 .github/scripts/check_skill.py "origin/${{ github.base_ref }}"
