@@ -51,7 +51,7 @@ html:lang(ar) {
 ```
 
 - Set these on the root and let them inherit. A bare `:lang(ar)` matches every descendant, so it overrides icon fonts, `code` fonts, and heading line heights.
-- Load the Arabic subset of the font (Google Fonts serves it via `subset=arabic`).
+- Load a font that includes Arabic glyphs. Naming it in `font-family` does not load it. The Google Fonts CSS API includes the Arabic subset automatically for fonts that have one; the old `subset=arabic` parameter has no effect.
 - Reset `letter-spacing`, `text-transform: uppercase`, and `font-style: italic` on the components that set them (buttons, labels, overlines), e.g. `.button:lang(ar) { letter-spacing: 0; text-transform: none; }`.
 - Arabic text often renders visually smaller at the same `font-size` — bump body size by ~1–2px if the design was tuned for Latin.
 

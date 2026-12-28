@@ -9,7 +9,7 @@
     {
       "name": "arabic-rtl",
       "description": "Teaches coding agents to build Arabic and RTL interfaces correctly: layouts, fonts, numbers, dates, currency, plurals, UI copy, and Arabic search across Flutter, Web, React Native, Android, and iOS.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "category": "development",
       "tags": ["arabic", "rtl", "i18n", "flutter", "localization"],
       "source": "./",
