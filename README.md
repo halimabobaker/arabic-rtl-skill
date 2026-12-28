@@ -32,7 +32,7 @@ The same three tasks were built with and without the skill, then scored against 
 
 | Model | Without the skill | With the skill |
 |---|---|---|
-| Claude Haiku (2 runs per task) | 17 / 48 | 45 / 48 |
+| Claude Haiku (2 runs per task) | 17 / 48 | 48 / 48 |
 | Claude Opus (1 run per task) | 20 / 24 | 23 / 24 |
 
 On Haiku, the clearest gaps were:
@@ -41,7 +41,9 @@ On Haiku, the clearest gaps were:
 - **Phone input:** without the skill, 3 of 4 forms rejected `٠٩١٢٣٤٥٦٧٨`. With it, all 4 accepted it.
 - **Prices:** without the skill, 1 of 4 screens showed Libyan dinars with 3 decimals. With it, all 4 did.
 
-Page direction was right in every run, with or without the skill. This is a small test, and the skill's author wrote the tasks and did the scoring, so treat the numbers as an indication.
+Page direction was right in every run, with or without the skill. The with-skill column is from a second round. In the first round the scores were 45 / 48 and 23 / 24. The skill was then improved using what that round showed, and tested again on the same tasks and checklist, so a perfect score here does not mean it will be perfect on other screens.
+
+This is a small test, and the skill's author wrote the tasks and did the scoring, so treat the numbers as an indication.
 
 ## Before / after
 
