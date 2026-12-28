@@ -13,4 +13,4 @@
 ## Checklist
 
 - [ ] I tested any code I added or changed
-- [ ] If I changed files in `arabic-rtl/`, I raised the version in `.claude-plugin/marketplace.json`
+- [ ] If I changed files in `arabic-rtl/`, a commit message starts with `fix: ` or `feat: `
