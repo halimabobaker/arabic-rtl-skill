@@ -1,0 +1,42 @@
+name: Bug Report
+description: Report a wrong rule, or a mistake an agent made with the skill
+labels: [ "bug" ]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe your issue
+      placeholder: The skill says X, but the correct behavior is Y
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Flutter
+        - Web
+        - React Native
+        - Android
+        - iOS
+        - Not platform-specific
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and model
+      placeholder: The tool and model you used
+  - type: textarea
+    id: steps
+    attributes:
+      label: Prompt and output
+      placeholder: What you asked for, and the code you got
+  - type: textarea
+    id: expected
+    attributes:
+      label: What was the expected result?
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or sources (optional)

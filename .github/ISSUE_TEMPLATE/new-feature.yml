@@ -1,0 +1,27 @@
+name: New feature
+description: Suggest a new rule, platform, language, or regional convention
+labels: [ "enhancement" ]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the feature
+      placeholder: Add month names used in Tunisia
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: It should be added because
+      placeholder: Agents currently get this wrong when...
+  - type: textarea
+    id: context
+    attributes:
+      label: Examples or sources
+      placeholder: A screenshot from a popular local app, or an official source
+  - type: dropdown
+    id: assign
+    attributes:
+      label: "Would you like to work on this issue?"
+      options:
+        - "Yes"
